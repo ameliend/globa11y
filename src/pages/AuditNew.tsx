@@ -318,9 +318,12 @@ const AuditNew = () => {
 
   const handleUpdateCriteria = async (criteriaId: string, field: 'status' | 'observation', value: string) => {
     try {
+      const payload: { status?: string; observation?: string } =
+        field === 'status' ? { status: value } : { observation: value };
+
       const { error } = await supabase
         .from('criteria_results')
-        .update({ [field]: value })
+        .update(payload)
         .eq('id', criteriaId);
 
       if (error) throw error;
